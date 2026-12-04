@@ -12,6 +12,10 @@ import (
 	"github.com/henryppercy/hp-source/internal/repo"
 )
 
+// DevOutDir is the tree the dev server builds into, kept apart from the
+// committed site output.
+const DevOutDir = "tmp/dev"
+
 // devAssetDir is where static assets live on disk, read by serve --watch so CSS
 // and image edits are reflected without recompiling. Templates are compiled into
 // the binary by templ, so template edits need a rebuild (air handles that in dev).
