@@ -26,7 +26,7 @@ const homeShelfLimit = 12
 const homeCurrently = ""
 
 // homeTaglines is the hero line for each day of the month.
-var homeHeros = []string{
+var homeHeroes = []string{
 	//TODO: come up with some better taglines
 
 	// "Statically generating since '99.",
@@ -69,10 +69,6 @@ var homeHeros = []string{
 	// "",
 }
 
-func hero() string {
-	return homeHeros[rand.Intn(len(homeHeros))]
-}
-
 const (
 	homeSubheading = "I'm a Software developer based in Sheffield and semi-obsessive logger of things."
 	homeBio        = "I use this as a virtual field notebook. It's where I write down my thoughts, " +
@@ -84,6 +80,7 @@ const (
 
 // homeCopy is the homepage prose.
 var homeCopy = templates.HomeCopy{
+	Hero:        homeHeroes[rand.Intn(len(homeHeroes))],
 	Subheading:  homeSubheading,
 	Bio:         homeBio,
 	StreamIntro: homeStreamIntro,
@@ -108,11 +105,8 @@ func homeView(
 		total += d.sec
 	}
 
-	copy := homeCopy
-	copy.Hero = hero()
-
 	return templates.HomeView{
-		Copy:     copy,
+		Copy:     homeCopy,
 		Latest:   latestCells(reads, days, total, articles, notes, now),
 		Reads:    recentReads(reads, homeShelfLimit),
 		Levels:   spanishLevels(days, total, articles),
