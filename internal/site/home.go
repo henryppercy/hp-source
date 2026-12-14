@@ -26,7 +26,7 @@ const homeShelfLimit = 12
 const homeCurrently = ""
 
 // homeTaglines is the hero line for each day of the month.
-var homeTaglines = []string{
+var homeHeros = []string{
 	//TODO: come up with some better taglines
 
 	// "Statically generating since '99.",
@@ -69,8 +69,8 @@ var homeTaglines = []string{
 	// "",
 }
 
-func heroFor(now time.Time) string {
-	return homeTaglines[rand.Intn(len(homeTaglines))]
+func hero() string {
+	return homeHeros[rand.Intn(len(homeHeros))]
 }
 
 const (
@@ -109,7 +109,7 @@ func homeView(
 	}
 
 	copy := homeCopy
-	copy.Hero = heroFor(now)
+	copy.Hero = hero()
 
 	return templates.HomeView{
 		Copy:     copy,
