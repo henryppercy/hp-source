@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"html"
 	"html/template"
+	"math/rand"
 	"regexp"
 	"sort"
 	"strings"
@@ -24,9 +25,55 @@ const homeShelfLimit = 12
 // strip.
 const homeCurrently = ""
 
+// homeTaglines is the hero line for each day of the month.
+var homeTaglines = []string{
+	//TODO: come up with some better taglines
+
+	// "Statically generating since '99.",
+	"Proofing since '99.",
+	"Killing it softly since '99.",
+	"Milking it since '99.",
+	// "Comprendiendo lo incomprensible desde 2024.",
+	"Monitoring the home brew since '99.",
+
+	// "McCoys, Ribena, and a Twirl..",
+	// "Consultio/Consultius",
+	// "Fwonkfawt.",
+	// "The laterbase.",
+	// "The Swan, and.. Tomato",
+	// "Screw you, Murdoch.",
+	// "F*** off, clean shirt.",
+	// "No logo in the foam.",
+	//
+	// "The Golden God.",
+	// "Can I offer you an egg in this trying time?",
+	// "I'm going for gasps.",
+	//
+	// "That's a nice tnetennba.",
+	// "What was Tuchel thinking brining Konsa on that early?",
+	// "Memory is RAM!",
+	//
+	// "Come on, Divorce Referendum!",
+	// "Go on.. my son.",
+	// "Jacobs Creek Chardonnay 1991.",
+	// "Bishops love Sci-Fi!",
+	// "That would be an ecumenical matter.",
+	//
+	// "Mr. Peter Ian Staker.",
+	// "You cook any fools?",
+	//
+	// "Monkey Tennis?",
+	// "Cook Pass Babtridge",
+	// "Jurassic Park!",
+	//
+	// "",
+}
+
+func heroFor(now time.Time) string {
+	return homeTaglines[rand.Intn(len(homeTaglines))]
+}
+
 const (
-	homeKicker     = "Field notebook"
-	homeHero       = "I like to keep a record."
 	homeSubheading = "I'm a Software developer based in Sheffield and semi-obsessive logger of things."
 	homeBio        = "I use this as a virtual field notebook. It's where I write down my thoughts, " +
 		"log my reading, and track my Spanish learning. Everything enters via the command " +
@@ -37,8 +84,6 @@ const (
 
 // homeCopy is the homepage prose.
 var homeCopy = templates.HomeCopy{
-	Kicker:      homeKicker,
-	Hero:        homeHero,
 	Subheading:  homeSubheading,
 	Bio:         homeBio,
 	StreamIntro: homeStreamIntro,
@@ -63,8 +108,11 @@ func homeView(
 		total += d.sec
 	}
 
+	copy := homeCopy
+	copy.Hero = heroFor(now)
+
 	return templates.HomeView{
-		Copy:     homeCopy,
+		Copy:     copy,
 		Latest:   latestCells(reads, days, total, articles, notes, now),
 		Reads:    recentReads(reads, homeShelfLimit),
 		Levels:   spanishLevels(days, total, articles),
