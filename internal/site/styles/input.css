@@ -197,6 +197,12 @@
     content: none;
 }
 
+/* Make highlight lines span the full container width. */
+.prose .kazari-block pre:not(.wrap) code {
+    width: max-content;
+    min-width: 100%;
+}
+
 /* Re-skin kazari's frame with my tokens by overriding its --kz-* variables. */
 .prose .kazari-block {
     --kz-radius: 0;
